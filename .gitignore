@@ -1,0 +1,107 @@
+# WRLD MCP Collection .gitignore
+
+# Secrets and credentials
+secrets/*
+!secrets/*.md
+!secrets/.gitkeep
+*.pem
+*.key
+*.crt
+*.p12
+.env
+.env.*
+!.env.example
+
+# 1Password files
+1password-credentials.json
+*.1password
+op-session
+.op/
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Node.js
+node_modules/
+package-lock.json
+yarn.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+env/
+ENV/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+*.cache
+
+# Build outputs
+dist/
+build/
+out/
+target/
+
+# Test coverage
+coverage/
+*.lcov
+.nyc_output
+
+# Documentation build
+docs/_build/
+docs/.doctrees/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+
+# Kubernetes
+kubeconfig
+*.kubeconfig
+
+# Ansible
+*.retry
+ansible/inventory/hosts
+
+# Backup files
+*.backup
+*.old
+backup/

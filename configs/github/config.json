@@ -1,0 +1,53 @@
+{
+  "name": "github-mcp",
+  "version": "1.0.0",
+  "description": "GitHub MCP server for WRLD Inc",
+  "source": "https://github.com/github/github-mcp-server",
+  "settings": {
+    "authentication": {
+      "type": "token",
+      "tokenSource": "1password",
+      "vaultItem": "GitHub MCP",
+      "field": "token"
+    },
+    "organization": "WRLDInc",
+    "features": {
+      "repositories": true,
+      "issues": true,
+      "pullRequests": true,
+      "actions": true,
+      "discussions": true,
+      "projects": true
+    },
+    "permissions": {
+      "repo": "full",
+      "workflow": true,
+      "write:packages": true,
+      "read:org": true,
+      "write:discussion": true,
+      "project": true
+    },
+    "endpoints": {
+      "api": "https://api.github.com",
+      "graphql": "https://api.github.com/graphql"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "maxRequests": 5000,
+      "windowMinutes": 60
+    },
+    "cache": {
+      "enabled": true,
+      "ttlSeconds": 300
+    }
+  },
+  "deployment": {
+    "containerImage": "ghcr.io/github/github-mcp-server:latest",
+    "port": 3001,
+    "healthCheck": "/health",
+    "resources": {
+      "memory": "512Mi",
+      "cpu": "250m"
+    }
+  }
+}

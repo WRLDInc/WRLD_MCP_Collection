@@ -1,0 +1,93 @@
+{
+  "name": "puppeteer-mcp",
+  "version": "1.0.0",
+  "description": "Puppeteer MCP server for automated browser workflows",
+  "settings": {
+    "browser": {
+      "type": "chromium",
+      "headless": true,
+      "args": [
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-gpu"
+      ],
+      "executablePath": null,
+      "userDataDir": "/tmp/puppeteer-data"
+    },
+    "remote": {
+      "enabled": false,
+      "browserWSEndpoint": {
+        "source": "1password",
+        "vaultItem": "Puppeteer MCP",
+        "field": "browser_url"
+      }
+    },
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1
+    },
+    "navigation": {
+      "waitUntil": ["networkidle2"],
+      "timeout": 30000
+    },
+    "screenshots": {
+      "enabled": true,
+      "path": "./screenshots",
+      "fullPage": true,
+      "type": "png"
+    },
+    "performance": {
+      "poolSize": 3,
+      "maxConcurrent": 5,
+      "recycleAfter": 100,
+      "memoryLimit": "2GB"
+    },
+    "security": {
+      "blockAds": true,
+      "blockTrackers": true,
+      "sandboxMode": true,
+      "allowedDomains": []
+    },
+    "automation": {
+      "workflows": {
+        "enabled": true,
+        "directory": "./workflows"
+      },
+      "recording": {
+        "enabled": true,
+        "format": "playwright"
+      }
+    }
+  },
+  "deployment": {
+    "containerImage": "browserless/chrome:latest",
+    "port": 3003,
+    "healthCheck": "/health",
+    "resources": {
+      "memory": "2Gi",
+      "cpu": "1000m"
+    },
+    "environment": {
+      "MAX_CONCURRENT_SESSIONS": "5",
+      "PREBOOT_CHROME": "true",
+      "CONNECTION_TIMEOUT": "60000"
+    }
+  },
+  "integrations": {
+    "warp": {
+      "enabled": true,
+      "commands": [
+        "browser:screenshot",
+        "browser:navigate",
+        "browser:execute",
+        "browser:record"
+      ]
+    },
+    "vscode": {
+      "enabled": true,
+      "debugger": true
+    }
+  }
+}

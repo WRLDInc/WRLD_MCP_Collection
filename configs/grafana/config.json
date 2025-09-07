@@ -1,0 +1,153 @@
+{
+  "name": "grafana-mcp",
+  "version": "1.0.0",
+  "description": "Grafana MCP server for monitoring and observability",
+  "source": "https://github.com/grafana/mcp-grafana",
+  "settings": {
+    "authentication": {
+      "type": "apiKey",
+      "source": "1password",
+      "vaultItem": "Grafana MCP",
+      "fields": {
+        "apiKey": "api_key",
+        "url": "url"
+      }
+    },
+    "api": {
+      "version": "v1",
+      "timeout": 30000,
+      "retries": 3
+    },
+    "features": {
+      "dashboards": true,
+      "datasources": true,
+      "alerts": true,
+      "annotations": true,
+      "folders": true,
+      "teams": true,
+      "users": true,
+      "snapshots": true,
+      "playlists": true,
+      "library": true
+    },
+    "monitoring": {
+      "metrics": {
+        "enabled": true,
+        "sources": [
+          "prometheus",
+          "influxdb",
+          "elasticsearch",
+          "cloudwatch",
+          "datadog"
+        ]
+      },
+      "logs": {
+        "enabled": true,
+        "sources": ["loki", "elasticsearch", "cloudwatch"]
+      },
+      "traces": {
+        "enabled": true,
+        "sources": ["tempo", "jaeger", "zipkin"]
+      }
+    },
+    "dashboards": {
+      "autoProvision": true,
+      "syncInterval": 300,
+      "folders": {
+        "structure": "hierarchical",
+        "permissions": "inherit"
+      },
+      "versioning": {
+        "enabled": true,
+        "maxVersions": 20
+      }
+    },
+    "alerts": {
+      "enabled": true,
+      "channels": [
+        "email",
+        "slack",
+        "pagerduty",
+        "webhook",
+        "opsgenie"
+      ],
+      "rules": {
+        "autoMigrate": true,
+        "validateOnSave": true
+      },
+      "silences": {
+        "enabled": true,
+        "maxDuration": 8760
+      }
+    },
+    "datasources": {
+      "autoDiscover": true,
+      "testOnSave": true,
+      "proxying": {
+        "enabled": true,
+        "timeout": 30
+      }
+    },
+    "plugins": {
+      "autoInstall": false,
+      "allowUnsigned": false,
+      "directory": "/var/lib/grafana/plugins"
+    },
+    "export": {
+      "formats": ["json", "yaml", "pdf", "png"],
+      "includeData": false,
+      "compression": true
+    },
+    "cache": {
+      "enabled": true,
+      "ttlSeconds": 60,
+      "maxSize": "100MB"
+    },
+    "rateLimit": {
+      "requestsPerMinute": 600,
+      "burstSize": 100
+    }
+  },
+  "deployment": {
+    "containerImage": "grafana/grafana-mcp:latest",
+    "port": 3006,
+    "healthCheck": "/api/health",
+    "resources": {
+      "memory": "512Mi",
+      "cpu": "250m"
+    },
+    "persistence": {
+      "enabled": true,
+      "size": "10Gi",
+      "storageClass": "standard"
+    }
+  },
+  "integrations": {
+    "warp": {
+      "enabled": true,
+      "commands": [
+        "grafana:dashboard",
+        "grafana:query",
+        "grafana:alert",
+        "grafana:explore",
+        "grafana:snapshot"
+      ]
+    },
+    "vscode": {
+      "enabled": true,
+      "features": {
+        "dashboardPreview": true,
+        "queryBuilder": true,
+        "alertEditor": true
+      }
+    },
+    "cicd": {
+      "enabled": true,
+      "hooks": {
+        "preDeployment": true,
+        "postDeployment": true,
+        "rollback": true
+      }
+    }
+  }
+}

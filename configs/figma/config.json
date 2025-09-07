@@ -1,0 +1,73 @@
+{
+  "name": "figma-mcp",
+  "version": "1.0.0",
+  "description": "Figma MCP server for design file integration",
+  "settings": {
+    "authentication": {
+      "type": "oauth",
+      "tokenSource": "1password",
+      "vaultItem": "Figma MCP",
+      "fields": {
+        "accessToken": "access_token",
+        "teamId": "team_id"
+      }
+    },
+    "api": {
+      "baseUrl": "https://api.figma.com/v1",
+      "version": "v1"
+    },
+    "features": {
+      "files": true,
+      "projects": true,
+      "teams": true,
+      "comments": true,
+      "versions": true,
+      "components": true,
+      "styles": true,
+      "webhooks": true
+    },
+    "sync": {
+      "enabled": true,
+      "intervalMinutes": 15,
+      "includePrivateFiles": false
+    },
+    "export": {
+      "formats": ["svg", "png", "jpg", "pdf"],
+      "scales": [1, 2, 3],
+      "maxConcurrent": 5
+    },
+    "cache": {
+      "enabled": true,
+      "ttlSeconds": 600,
+      "maxSize": "100MB"
+    },
+    "rateLimit": {
+      "requestsPerMinute": 120,
+      "burstSize": 20
+    }
+  },
+  "deployment": {
+    "containerImage": "wrld/figma-mcp-server:latest",
+    "port": 3002,
+    "healthCheck": "/health",
+    "resources": {
+      "memory": "256Mi",
+      "cpu": "100m"
+    }
+  },
+  "integrations": {
+    "vscode": {
+      "enabled": true,
+      "preview": true,
+      "autoSync": true
+    },
+    "warp": {
+      "enabled": true,
+      "commands": [
+        "figma:open",
+        "figma:export",
+        "figma:sync"
+      ]
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "name": "context7-mcp",
+  "version": "1.0.0",
+  "description": "Context7 MCP server for external data integrations",
+  "settings": {
+    "authentication": {
+      "type": "apiKey",
+      "source": "1password",
+      "vaultItem": "Context7 MCP",
+      "field": "api_key"
+    },
+    "api": {
+      "baseUrl": "https://api.context7.ai",
+      "version": "v1",
+      "timeout": 30000
+    },
+    "features": {
+      "dataIngestion": true,
+      "contextSearch": true,
+      "documentProcessing": true,
+      "semanticAnalysis": true,
+      "knowledgeGraph": true,
+      "realTimeSync": true
+    },
+    "dataSources": {
+      "databases": {
+        "enabled": true,
+        "types": ["postgresql", "mysql", "mongodb", "redis"]
+      },
+      "apis": {
+        "enabled": true,
+        "webhooks": true,
+        "polling": true
+      },
+      "files": {
+        "enabled": true,
+        "formats": ["json", "csv", "xml", "parquet", "avro"]
+      },
+      "streams": {
+        "enabled": true,
+        "protocols": ["kafka", "rabbitmq", "mqtt"]
+      }
+    },
+    "processing": {
+      "batchSize": 1000,
+      "parallelism": 4,
+      "retryPolicy": {
+        "maxAttempts": 3,
+        "backoffMultiplier": 2
+      },
+      "validation": {
+        "enabled": true,
+        "schemaEnforcement": true
+      }
+    },
+    "indexing": {
+      "enabled": true,
+      "vectorDatabase": "pinecone",
+      "embeddingModel": "text-embedding-ada-002",
+      "chunkSize": 512,
+      "overlap": 50
+    },
+    "cache": {
+      "enabled": true,
+      "ttlSeconds": 3600,
+      "maxEntries": 10000
+    },
+    "monitoring": {
+      "metrics": true,
+      "logging": {
+        "level": "info",
+        "structured": true
+      },
+      "tracing": {
+        "enabled": true,
+        "sampling": 0.1
+      }
+    }
+  },
+  "deployment": {
+    "containerImage": "context7/mcp-server:latest",
+    "port": 3004,
+    "healthCheck": "/health",
+    "resources": {
+      "memory": "1Gi",
+      "cpu": "500m"
+    },
+    "scaling": {
+      "minReplicas": 1,
+      "maxReplicas": 5,
+      "targetCPU": 70
+    }
+  },
+  "integrations": {
+    "warp": {
+      "enabled": true,
+      "commands": [
+        "context:search",
+        "context:ingest",
+        "context:analyze",
+        "context:query"
+      ]
+    },
+    "vscode": {
+      "enabled": true,
+      "autoComplete": true,
+      "inlineDocumentation": true
+    }
+  }
+}

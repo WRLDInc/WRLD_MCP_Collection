@@ -1,0 +1,126 @@
+{
+  "name": "atlassian-mcp",
+  "version": "1.0.0",
+  "description": "Atlassian MCP server with Rovo IDE integration",
+  "source": "https://support.atlassian.com/rovo/docs/setting-up-ides/",
+  "settings": {
+    "authentication": {
+      "type": "oauth2",
+      "source": "1password",
+      "vaultItem": "Atlassian MCP",
+      "fields": {
+        "apiToken": "api_token",
+        "email": "email",
+        "domain": "domain"
+      }
+    },
+    "api": {
+      "baseUrl": "https://{domain}.atlassian.net",
+      "jiraApi": "/rest/api/3",
+      "confluenceApi": "/wiki/rest/api",
+      "rovoApi": "/rovo/api/v1"
+    },
+    "rovo": {
+      "enabled": true,
+      "features": {
+        "codeContext": true,
+        "issueTracking": true,
+        "documentation": true,
+        "aiAssistant": true,
+        "knowledgeBase": true
+      },
+      "ide": {
+        "vscode": true,
+        "warp": true,
+        "intellij": false
+      },
+      "sync": {
+        "autoSync": true,
+        "intervalMinutes": 5,
+        "includeAttachments": true
+      }
+    },
+    "jira": {
+      "enabled": true,
+      "features": {
+        "issues": true,
+        "projects": true,
+        "boards": true,
+        "sprints": true,
+        "workflows": true,
+        "customFields": true
+      },
+      "defaultProject": null,
+      "issueTypes": ["Bug", "Task", "Story", "Epic"],
+      "priorities": ["Highest", "High", "Medium", "Low", "Lowest"]
+    },
+    "confluence": {
+      "enabled": true,
+      "features": {
+        "pages": true,
+        "spaces": true,
+        "blogs": true,
+        "attachments": true,
+        "macros": true
+      },
+      "defaultSpace": null,
+      "contentTypes": ["page", "blogpost", "comment"]
+    },
+    "webhooks": {
+      "enabled": true,
+      "events": [
+        "jira:issue_created",
+        "jira:issue_updated",
+        "confluence:page_created",
+        "confluence:page_updated"
+      ],
+      "callbackUrl": null
+    },
+    "cache": {
+      "enabled": true,
+      "ttlSeconds": 300,
+      "maxSize": "50MB"
+    },
+    "rateLimit": {
+      "requestsPerSecond": 10,
+      "burstSize": 20
+    }
+  },
+  "deployment": {
+    "containerImage": "atlassian/mcp-rovo-server:latest",
+    "port": 3005,
+    "healthCheck": "/health",
+    "resources": {
+      "memory": "512Mi",
+      "cpu": "250m"
+    }
+  },
+  "integrations": {
+    "warp": {
+      "enabled": true,
+      "commands": [
+        "jira:create",
+        "jira:search",
+        "jira:update",
+        "confluence:search",
+        "confluence:create",
+        "rovo:context",
+        "rovo:assist"
+      ]
+    },
+    "vscode": {
+      "enabled": true,
+      "extension": "atlassian.atlascode",
+      "features": {
+        "inlineIssues": true,
+        "pullRequestIntegration": true,
+        "documentationLookup": true
+      }
+    },
+    "git": {
+      "enabled": true,
+      "smartCommits": true,
+      "branchPatterns": ["feature/{issueKey}", "bugfix/{issueKey}"]
+    }
+  }
+}
