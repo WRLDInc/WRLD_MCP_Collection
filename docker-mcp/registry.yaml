@@ -1,0 +1,39 @@
+registry:
+  cloudflare-ai-gateway:
+    ref: ""
+  cloudflare-autorag:
+    ref: ""
+  cloudflare-browser-rendering:
+    ref: ""
+  cloudflare-container:
+    ref: ""
+  cloudflare-docs:
+    ref: ""
+  cloudflare-graphql:
+    ref: ""
+  cloudflare-radar:
+    ref: ""
+  cloudflare-workers-bindings:
+    ref: ""
+  cloudflare-workers-builds:
+    ref: ""
+  context7:
+    ref: ""
+  effect-mcp:
+    ref: ""
+  fetch:
+    ref: ""
+  firecrawl:
+    ref: ""
+  grafana:
+    ref: ""
+  hostinger-mcp-server:
+    ref: ""
+  mcp-api-gateway:
+    ref: ""
+  memory:
+    ref: ""
+  playwright:
+    ref: ""
+  sequentialthinking:
+    ref: ""

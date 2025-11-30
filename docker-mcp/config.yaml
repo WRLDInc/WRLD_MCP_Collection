@@ -1,0 +1,7 @@
+firecrawl:
+  credit_critical_threshold: 420
+  credit_warning_threshold: 342
+  retry_backoff_factor: 0
+  retry_delay: 0
+  retry_max: 3
+  retry_max_delay: 15
